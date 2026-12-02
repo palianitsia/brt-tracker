@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <title>BRT Tracker</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <div class="brand">
+        <span class="mark" aria-hidden="true"></span>
+        <div class="brand-text">
+          <strong>BRT Tracker</strong>
+          <span class="sub">spedizioni myBRT</span>
+        </div>
+      </div>
+      <div class="bar-actions">
+        <button id="refresh-all" class="ghost" title="Aggiorna tutte le spedizioni">&#8635;</button>
+        <button id="open-settings" class="ghost" title="Impostazioni">&#9881;</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="view-list">
+        <form id="add-form" class="add" autocomplete="off">
+          <input
+            id="code-input"
+            type="text"
+            name="code"
+            placeholder="BRTcode, es. 08455109445702"
+            maxlength="35"
+            spellcheck="false"
+            autocapitalize="off"
+          />
+          <button type="submit" class="primary">Aggiungi</button>
+        </form>
+        <p id="add-error" class="error" hidden></p>
+        <ul id="list" class="list"></ul>
+        <div id="empty" class="empty" hidden>
+          <p><strong>Nessuna spedizione salvata</strong></p>
+          <p class="muted">
+            Incolla il BRTcode che trovi nella mail di BRT e premi Aggiungi. Se myBRT chiede il
+            CAP di consegna te lo chiedo qui: lo inserisci una volta sola e me lo ricordo.
+          </p>
+        </div>
+      </section>
+
+      <section id="view-detail" hidden></section>
+
+      <section id="view-settings" hidden>
+        <h2>Impostazioni</h2>
+        <label class="row">
+          <input type="checkbox" id="set-notify" />
+          <span>Notifiche quando cambia lo stato</span>
+        </label>
+        <label class="row col">
+          <span>Aggiornamento automatico</span>
+          <select id="set-auto">
+            <option value="0">disattivato</option>
+            <option value="30">ogni 30 minuti</option>
+            <option value="60">ogni ora</option>
+            <option value="180">ogni 3 ore</option>
+          </select>
+        </label>
+        <p class="muted small">
+          L'aggiornamento automatico apre una scheda myBRT in background, una spedizione alla
+          volta. Cookie di sessione e token Cloudflare restano quelli del tuo browser.
+        </p>
+
+        <h2>CAP salvati</h2>
+        <ul id="caps" class="caps"></ul>
+
+        <h2>Privacy</h2>
+        <p class="muted small">
+          Indirizzo, telefono ed email sono salvati solo in <code>chrome.storage.local</code>, nel
+          tuo profilo. Nessun server esterno, nessun invio di dati.
+        </p>
+        <button id="clear-all" class="danger small">Cancella tutti i dati</button>
+
+        <h2>Come funziona</h2>
+        <p class="muted small">
+          myBRT protegge i dettagli con Cloudflare Turnstile e un CAP: non esistono endpoint
+          pubblici interrogabili. L'estensione carica la pagina vera in una scheda nascosta, ne
+          legge l'HTML e la chiude.
+        </p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span id="foot-status" class="muted small"></span>
+    </footer>
+
+    <div id="cap-overlay" class="overlay" hidden>
+      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cap-title">
+        <h2 id="cap-title">Serve il CAP di consegna</h2>
+        <p class="muted small">
+          myBRT chiede il CAP per mostrare i dettagli di <strong id="cap-code"></strong>. Lo salvo
+          per le prossime letture.
+        </p>
+        <form id="cap-form" autocomplete="off">
+          <input id="cap-input" type="text" inputmode="numeric" maxlength="10" placeholder="es. 00183" />
+          <div class="sheet-actions">
+            <button type="button" id="cap-cancel" class="small">Annulla</button>
+            <button type="submit" class="primary">Conferma</button>
+          </div>
+        </form>
+        <p id="cap-error" class="error" hidden></p>
+        <p class="muted small">Puoi anche inserirlo nella scheda myBRT: lo leggo da lì.</p>
+      </div>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

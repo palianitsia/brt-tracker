@@ -1,0 +1,10 @@
+# dipendenze dei test (npm install in test/)
+node_modules/
+test/.cache/
+
+# sistema
+.DS_Store
+Thumbs.db
+
+# log
+*.log

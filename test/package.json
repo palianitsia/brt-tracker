@@ -1,0 +1,12 @@
+{
+  "name": "brt-tracker-test",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node run.js && node content-sim.js",
+    "audit": "node audit.js && node validate.js .."
+  },
+  "devDependencies": {
+    "linkedom": "^0.18.15"
+  }
+}

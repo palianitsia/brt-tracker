@@ -1,0 +1,51 @@
+<!doctype html>
+<!--
+  Fixture: pagina che myBRT mostra quando il codice non è ancora associato
+  alla sessione ospite. Contiene il form di ricerca (POST /my-parcels/search)
+  con il campo nascosto turnstileResponse.
+-->
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Le mie spedizioni - myBRT - BRT</title>
+  </head>
+  <body class="dpd-theme parcelDetailsPage">
+    <div class="external-container my-parcels">
+      <div id="main-content">
+        <div class="container">
+          <div class="myParcel myParcelDetails">
+            <div class="parcel-search-on-mobile">
+              <form class="search-box" action="/it/mybrt/my-parcels/search" method="post">
+                <input type="hidden" name="_csrf" value="sKlhZ8vaPxmrYdm3jqoI84voe24z1k" />
+                <input
+                  id="searchParcel"
+                  type="search"
+                  maxlength="35"
+                  name="value"
+                  class="input enter-submit"
+                  placeholder="BRTcode / Num. spedizione"
+                  value="179124300689315"
+                />
+                <input type="hidden" name="turnstileResponse" value="" />
+                <span class="icon icon-plus-white submit-btn submit-event"></span>
+              </form>
+            </div>
+
+            <div class="alert t-alert-error">
+              <ul>
+                <li>Mi dispiace</li>
+                <li>La spedizione non è ancora associata al tuo account.</li>
+              </ul>
+            </div>
+
+            <div class="cf-turnstile" data-sitekey="0x4AAAAAADdmkqiCCa394uyL"></div>
+
+            <div class="registration-promotion">
+              <p>Crea il tuo account o accedi per salvare e monitorare le tue spedizioni.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
